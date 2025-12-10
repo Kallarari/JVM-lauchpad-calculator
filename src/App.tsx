@@ -1,35 +1,48 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [display, setDisplay] = useState<string>('0')
+  const [lastOperator, setLastOperator] = useState<string>('')
+
+  const content = [
+    7, 8, 9, '/',
+    4, 5, 6, '*',
+    1, 2, 3, '-',
+    '(+/-)',0, '.', '+',
+    '=', 'C'
+  ]
+
+  const handleClick = (item: number | string) => {
+    if (lastOperator === '=' && typeof item === 'number') {
+      setDisplay(item.toString());
+      setLastOperator(item.toString());
+      return;
+    }
+
+    if (item === '=') {
+      setDisplay(eval(display).toString());
+    } else if (item === 'C') {
+      setDisplay('0');
+    } else if (item === '(+/-)') {
+      setDisplay(display.startsWith('-') ? display.slice(1) : '-' + display);
+    } else {
+      display === '0' ? setDisplay(item.toString()) : setDisplay(display + item);
+    }
+
+    setLastOperator(item.toString());
+  }
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div id='display'>{ display }</div>
+      <div className='container'>
+        {content.map((item) => (
+          <div key={item} className='item' onClick={() => handleClick(item)}>{item}</div>
+        ))}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

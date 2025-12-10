@@ -40,3 +40,83 @@
 .read-the-docs {
   color: #888;
 }
+
+#display {
+  background-color: #1a1a1a;
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 300;
+  padding: 20px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow-x: auto;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: #000;
+  gap: 10px;
+  padding: 10px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.item {
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  padding: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-align: center;
+}
+
+.item:hover {
+  background-color: #444;
+}
+
+.item:active {
+  background-color: #555;
+}
+
+/* Botões de operadores */
+.item:nth-child(4),
+.item:nth-child(8),
+.item:nth-child(12),
+.item:nth-child(16) {
+  background-color: #ff9500;
+}
+
+.item:nth-child(4):hover,
+.item:nth-child(8):hover,
+.item:nth-child(12):hover,
+.item:nth-child(16):hover {
+  background-color: #ffa726;
+}
+
+/* Botão igual */
+.item:nth-child(17) {
+  background-color: #34c759;
+  grid-column: span 2;
+}
+
+.item:nth-child(17):hover {
+  background-color: #48d66a;
+}
+
+/* Botão Clear */
+.item:nth-child(18) {
+  background-color: #ff3b30;
+  grid-column: span 2;
+}
+
+.item:nth-child(18):hover {
+  background-color: #ff5247;
+}
