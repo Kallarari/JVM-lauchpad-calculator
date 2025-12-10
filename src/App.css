@@ -1,42 +1,144 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+:root {
+    /* Cores de Fundo e Texto */
+    --bg-color: #1a1a1a;          /* Fundo principal */
+    --display-bg: #222222;        /* Fundo do display */
+    --text-color: #e0e0e0;        /* Texto principal */
+    
+    /* Botões Numéricos e Padrão */
+    --num-btn-bg: #333333;
+    --hover-num-btn-bg: #444444;
+    
+    /* Botões Secundários ((), +/-, C) */
+    --secondary-btn-bg: #505050;
+    --hover-secondary-btn-bg: #606060;
+
+    /* Operadores (/, *, -, +) */
+    --op-btn-bg: #ff9500;         /* Laranja */
+    --hover-op-btn-bg: #ca7804;
+    
+    /* Botão Igual (=) */
+    --equal-btn-bg: #52128d;      /* Roxo/Lilás */
+    --hover-equal-btn-bg: #410e70;
+    
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ------------------------------------------------------------------ */
+/* --- 2. Container Principal --- */
+/* ------------------------------------------------------------------ */
+.calculator-container {
+    max-width: 340px; 
+    margin: 50px auto;
+    padding: 20px;
+    background-color: var(--bg-color);
+    border-radius: 20px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+h1 {
+    color: var(--text-color);
+    font-size: 1.5em;
+    text-align: center;
+    margin-bottom: 15px;
 }
 
-.card {
-  padding: 2em;
+/* ------------------------------------------------------------------ */
+/* --- 3. Display (Resultado e Expressão) --- */
+/* ------------------------------------------------------------------ */
+.calculator-display {
+    background-color: var(--display-bg);
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    text-align: right;
+    min-height: 120px; 
+    display: flex;
+    flex-direction: column; 
+    justify-content: flex-end; 
+    overflow: hidden; 
 }
 
-.read-the-docs {
-  color: #888;
+.calculator-display .expression {
+    font-size: 1.2em; 
+    color: #a0a0a0; 
+    min-height: 30px;
+    margin-bottom: 5px; 
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+.calculator-display .result {
+    font-size: 3.5em; 
+    font-weight: 300; 
+    color: var(--text-color);
+    line-height: 1.1; 
+    min-height: 50px;
+    word-wrap: break-word; 
+}
+
+
+/* ------------------------------------------------------------------ */
+/* --- 4. Teclado (CSS GRID) --- */
+/* ------------------------------------------------------------------ */
+.calculator-keyboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Layout 4 colunas */
+    gap: 12px; 
+}
+
+/* Estilo Padrão dos Botões */
+.calculator-keyboard button {
+    height: 70px;
+    font-size: 1.8em;
+    font-weight: 500;
+    border: none;
+    border-radius: 50%; 
+    cursor: pointer;
+    color: var(--text-color);
+    background-color: var(--num-btn-bg);
+    transition: background-color 0.2s ease-in-out, transform 0.1s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    user-select: none;
+}
+
+/* -------------------- ESTILOS DE COR DE FUNDO -------------------- */
+
+/* Botões Numéricos (Padrão) */
+.calculator-keyboard button:not(.operator):not(.secondary):not(.equal) {
+    background-color: var(--num-btn-bg);
+}
+
+/* Botões Secundários ((), +/-) */
+.calculator-keyboard button.secondary {
+    background-color: var(--secondary-btn-bg);
+}
+
+/* Botões de Operadores (/ * - +) */
+.calculator-keyboard button.operator {
+    background-color: var(--op-btn-bg);
+}
+
+
+/* ---------------------- ESTILOS DE HOVER ---------------------- */
+
+/* Hover para Botões Numéricos e Padrão */
+.calculator-keyboard button:not(.operator):not(.secondary):not(.equal):hover {
+    background-color: var(--hover-num-btn-bg);
+}
+
+/* Hover para Botões Secundários */
+.calculator-keyboard button.secondary:hover {
+    background-color: var(--hover-secondary-btn-bg);
+}
+
+/* Hover para Operadores */
+.calculator-keyboard button.operator:hover {
+    background-color: var(--hover-op-btn-bg);
+}
+
+/* Efeito de click/ativação */
+.calculator-keyboard button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
