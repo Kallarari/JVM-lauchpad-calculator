@@ -1,0 +1,141 @@
+.bodyDaCalculadora{
+    display: flex;
+    flex-direction:column;
+    justify-content: center;
+    align-items: center;
+}
+
+.areaBotoesCalculadora {
+  background-color: #8a8585;
+  padding: 5px;
+  width: 35%;
+}
+.container {
+  display: grid;
+  grid-template-areas:
+    "containerNumeros containeracao"
+    "containerNumeros containerModosDeCalculo";
+  grid-template-columns: 2fr 1fr;
+  gap: 3px;
+}
+
+.containerNumeros {
+  grid-area: containerNumeros;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.containeracao {
+  grid-area: containeracao;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+
+.containerModosDeCalculo {
+  grid-area: containerModosDeCalculo;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px;
+}
+.container > div{
+    background-color: #f1f1f1;
+    padding: 10px;
+    font-size: 30px;
+    text-align: center;
+}
+.areaBotoesCalculadora .containerNumeros > div {
+  background-color: #f1f1f1;
+  border: 1px solid black;
+  padding: 10px;
+  font-size: 30px;
+  text-align: center;
+}
+
+.areaBotoesCalculadora .containerNumeros > div > button,
+.areaBotoesCalculadora .containerModosDeCalculo > div > button,
+.areaBotoesCalculadora .containeracao > div > button {
+  width: 100%;
+  height: 100%;
+  font-size: 30px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.containeracao > div > button img, .containerModosDeCalculo > div > button img {
+  width: 25px;
+  height: 25px;
+}
+
+.containeracao{
+    display:flex;
+    justify-content: space-between;
+}
+
+.telaRespostaCalculos{
+    background-color: rgb(36, 34, 34);
+    padding: 5px;
+    width: 35%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.resultados{
+    width: 97%;
+    height: 90%;
+    font-size: 2rem;
+    background-color: white;
+    color: rgb(0, 0, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+}
+
+@media screen and (max-width: 700px) {
+    .container {
+        display: grid;
+        grid-template-areas:
+            "containeracao containeracao"
+            "containerNumeros containerModosDeCalculo"
+            "containerNumeros containerModosDeCalculo";
+        grid-template-columns: 2fr 1fr;
+        gap: 3px;
+    }
+
+    .areaBotoesCalculadora {
+        width: 90%;
+    }
+
+    .containerModosDeCalculo {
+        grid-area: containerModosDeCalculo;
+        display: grid;
+        grid-template-columns: auto;
+        gap: 3px;
+    }
+
+    .telaRespostaCalculos{
+        background-color: rgb(92, 95, 97);
+        padding: 5px;
+        width: 90%;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .containeracao > div > button img, .containerModosDeCalculo > div > button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .areaBotoesCalculadora .containerNumeros > div {
+        padding: 1px;
+        font-size: 30px;
+        
+    }
+}
