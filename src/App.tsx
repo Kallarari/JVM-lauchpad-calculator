@@ -17,7 +17,7 @@ function App() {
         <div className="tecla" onClick={()=>{setAcumulator(acumulator+"1")}}>1</div>
         <div className="tecla" onClick={()=>{setAcumulator(acumulator+"2")}}>2</div>
         <div className="tecla" onClick={()=>{setAcumulator(acumulator+"3")}}>3</div>
-        <div className="tecla" onClick={()=>{setAcumulator("")}}>Clear</div>
+        <div className="tecla" onClick={()=>{setAcumulator("")}}>Limpar</div>
         <div className="tecla" onClick={()=>{setAcumulator(acumulator+"4")}}>4</div>
         <div className="tecla" onClick={()=>{setAcumulator(acumulator+"5")}}>5</div>
         <div className="tecla" onClick={()=>{setAcumulator(acumulator+"6")}}>6</div>
