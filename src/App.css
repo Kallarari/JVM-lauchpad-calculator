@@ -5,38 +5,69 @@
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.card{
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+/* requisito principal do desafio grid*/
+.grid-container{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.button{
+  background-color: #f3f4f6;        
+  padding-top: 0.75rem;            
+  padding-bottom: 0.75rem;
+  aspect-ratio: 1 / 1;             
+  color: #4b5563;                   
+  border-radius: 1rem;              
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05); 
+  transition: all 100ms;            
+  cursor: pointer; 
+  font-size: 1rem; 
+  line-height: 3.25rem;
+  
 }
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
+.button:hover{
+  filter: brightness(0.95);
 }
 
-.read-the-docs {
-  color: #888;
+.button:active{
+  filter: brightness(0.90);
+}
+.button-C{
+  background-color:#fee2e2 ;
+  color: #f87171;
+}
+ .color-op{
+    background-color: #fb923c;
+    color: white;
+ }
+
+.color-op-equals {
+  background-color: #4ade80;
+}
+/* 
+.color-op-zero{
+  background-color: #0c4aa0;
+  grid-column: 2;
+  padding-left: 10%;
+    
+} */
+
+.painel {
+  background-color: #f3f4f6;  
+  color: #4b5563;
+  padding: 0.75rem;
+  text-align: right;
+  font-size: 3.75rem;
+  line-height: 1;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
 }
