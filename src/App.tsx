@@ -28,8 +28,6 @@ function App() {
     setReset(true);
   }
 
-    //Não consegui resolver essa porra ==quando clica o numero fica enorme
-  //e acaba crescendo a calculadora
   
   function sqrt() {
     setCount((prev) => {
