@@ -1,35 +1,58 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [value, setValue] = useState("");
+
+  function add(v: string) {
+    setValue(prev => prev + v);
+  }
+
+  function clearDisplay() {
+    setValue("");
+  }
+
+  function backspace() {
+    setValue(prev => prev.slice(0, -1));
+  }
+
+  function calculate() {
+    try {
+      const result = eval(value.replace(",", "."));
+      setValue(String(result));
+    } catch {
+      setValue("Erro");
+    }
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="container">
+      <input className="display" value={value || "0"} disabled />
 
-export default App
+      <div className="keyboard">
+        <button className="btn secondary clear" onClick={clearDisplay}>Limpar</button>
+        <button className="btn secondary" onClick={backspace}>⌫</button>
+        <button className="btn operator" onClick={() => add("/")}>÷</button>
+
+        <button className="btn" onClick={() => add("7")}>7</button>
+        <button className="btn" onClick={() => add("8")}>8</button>
+        <button className="btn" onClick={() => add("9")}>9</button>
+        <button className="btn operator" onClick={() => add("*")}>×</button>
+
+        <button className="btn" onClick={() => add("4")}>4</button>
+        <button className="btn" onClick={() => add("5")}>5</button>
+        <button className="btn" onClick={() => add("6")}>6</button>
+        <button className="btn operator" onClick={() => add("-")}>-</button>
+
+        <button className="btn" onClick={() => add("1")}>1</button>
+        <button className="btn" onClick={() => add("2")}>2</button>
+        <button className="btn" onClick={() => add("3")}>3</button>
+        <button className="btn operator" onClick={() => add("+")}>+</button>
+
+        <button className="btn zero" onClick={() => add("0")}>0</button>
+        <button className="btn" onClick={() => add(".")}>.</button>
+        <button className="btn operator" onClick={calculate}>=</button>
+      </div>
+    </div>
+  );
+}
