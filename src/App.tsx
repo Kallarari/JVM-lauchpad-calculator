@@ -18,6 +18,9 @@ function App() {
           <button className="button button-operator" onClick={() => performOperation('*')}>
             ×
           </button>
+          <button className="button button-operator" onClick={() => performOperation('-')}>
+            −
+          </button>
           <button className="button button-number" onClick={() => inputNumber('7')}>
             7
           </button>
@@ -27,8 +30,8 @@ function App() {
           <button className="button button-number" onClick={() => inputNumber('9')}>
             9
           </button>
-          <button className="button button-operator" onClick={() => performOperation('-')}>
-            −
+          <button className="button button-operator" onClick={() => performOperation('+')}>
+            +
           </button>
           <button className="button button-number" onClick={() => inputNumber('4')}>
             4
@@ -39,8 +42,8 @@ function App() {
           <button className="button button-number" onClick={() => inputNumber('6')}>
             6
           </button>
-          <button className="button button-operator" onClick={() => performOperation('+')}>
-            +
+          <button className="button button-operator" onClick={() => performOperation('-')}>
+            −
           </button>
           <button className="button button-number" onClick={() => inputNumber('1')}>
             1
