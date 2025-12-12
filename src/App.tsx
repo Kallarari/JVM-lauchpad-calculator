@@ -1,35 +1,56 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+function App(){
+  const [display, setDisplay] = useState("0");
 
+  function pressButton(value: string){
+    switch(value){
+
+      case "C":
+        setDisplay("0");
+        break;
+
+      case "=":
+        try {
+          const result = window.eval(display);
+          setDisplay(String(result));
+        }catch {
+          setDisplay("Erro");
+        }
+        break;
+        case "+":
+        case "-":
+        case "*":
+        case "/":
+          { const lastChar = display[display.length - 1];
+          if ("+-*/".includes(lastChar)) return;
+
+          setDisplay(display + value);
+          break; }
+
+          default:
+            if (display === "0"){
+              setDisplay(value);
+            }else {
+              setDisplay(display + value);
+            }
+    }
+  }
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="calculadora">
+      <div className="display">{display}</div>
 
-export default App
+      <div className="teclado">
+        {"789/456*123-0.=+" .split("").map((char) => (
+          <button key={char} onClick={() => pressButton(char)}>
+            {char}
+          </button>
+        ))}
+
+        <button onClick={() => pressButton("C")} className="clear">C</button>
+      </div>
+    </div>
+  );
+}
+export default App;
