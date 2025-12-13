@@ -1,0 +1,85 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+.calculator {
+  width: 320px;
+  margin: 40px auto;
+  background: #1c1c1c;
+  padding: 16px;
+  border-radius: 12px;
+}
+body {
+  min-height: 100vh;
+  background: #0f0f0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.display {
+  background: #000;
+  color: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  min-height: 80px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.display-expression {
+  font-size: 18px;
+  color: #aaa;
+  text-align: right;
+  word-break: break-all;
+}
+
+.display-result {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: right;
+}
+
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+
+.calc-button {
+  height: 60px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #333;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.calc-button:hover {
+  background: #444;
+}
+
+.calc-button:active {
+  background: #555;
+}
+
+
+.calc-button:last-child {
+  background: #c0392b;
+}
+
+.calc-button:last-child:hover {
+  background: #e74c3c;
+}
