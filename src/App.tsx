@@ -1,35 +1,43 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useState } from 'react';
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [contador, setContador] = useState("");
+
+  function evaluate(){
+    setContador(eval(contador));
+  }
+
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className='container'>
+        <div className='cxcalc'>
+        <h1>Calculadora</h1>
+        <div className='visor'>Resultado:{contador}</div>
+        <div className='teclado'>
+          <div className='tecla' onClick={()=>{setContador(contador+"1")}}>1</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"2")}}>2</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"3")}}>3</div>
+          <div className='tecla' onClick={()=>{setContador("")}}>C</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"4")}}>4</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"5")}}>5</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"6")}}>6</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"+")}}>+</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"7")}}>7</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"8")}}>8</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"9")}}>9</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"-")}}>-</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"/")}}>/</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"0")}}>0</div>
+          <div className='tecla' onClick={()=>{setContador(contador+"*")}}>*</div>
+          <div className='tecla' onClick={evaluate}>=</div>
+        </div>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
 export default App
