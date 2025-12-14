@@ -1,73 +1,128 @@
-# React + TypeScript + Vite
+# React Calculator — JVM Launchpad Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Read this in other languages
 
-Currently, two official plugins are available:
+- [Português (Brasil)](./docs/README.pt-BR.md)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project was developed as part of a **technical challenge for joining one of the JVM Launchpad squads**.  
+The goal was to build a **fully functional calculator** using **React, Vite, and TypeScript**, focusing on **code organization, standardization, and frontend best practices**.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Challenge objective
 
-## Expanding the ESLint configuration
+- Build a functional calculator in React
+- Use TypeScript with explicit typing
+- Apply component-based architecture best practices
+- Implement theme switching
+- Maintain a consistent visual standard
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Basic mathematical operations:
+  - Addition (`+`)
+  - Subtraction (`-`)
+  - Multiplication (`x`)
+  - Division (`/`)
+- Special keys:
+  - `DEL` – removes the last character
+  - `RESET` – clears the entire operation
+  - `=` – executes the calculation
+- Decimal number support
+- Three visual themes:
+  - **Dark** (primary theme using JVM Launchpad colors: black and red)
+  - Light
+  - Color
+- Grid-based layout
+- Responsive interface
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Technologies and tools
+
+| Technology      | Purpose                 |
+| --------------- | ----------------------- |
+| React           | UI                      |
+| Vite            | Project setup and build |
+| TypeScript      | Static typing           |
+| SCSS            | Styling                 |
+| CSS Modules     | Style scoping           |
+| BEM Methodology | Class naming convention |
+| Prettier        | Code formatting         |
+
+---
+
+## Architecture and organization
+
+- Reusable and decoupled components
+- Calculation logic centralized in a **custom hook**
+- Clear separation between:
+  - components
+  - hooks
+  - types
+  - utils
+- Sass variables used to define the color palette
+- Themes implemented using **CSS custom properties**, dynamically switched via the `data-theme` attribute
+- Components consume only CSS variables, with no direct dependency on the active theme
+- Calculations implemented without using `eval`
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (>= 14.x)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/mari-codes/devfinder.git
+   ```
+2. Navigate to the project folder:
+   ```bash
+   cd devfinder
+   ```
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+   or
+
+   ```bash
+   yarn install
+   ```
+
+## Running the Project
+
+```sh
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+or
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+yarn dev
 ```
+
+---
+
+## Themes
+
+### 1. JVM Launchpad
+
+![JVM Launchpad Theme](src/assets/screenshots/jvm-theme.png)
+
+### 2. Light
+
+![Light Theme](src/assets/screenshots/light-theme.png)
+
+### 3. Color
+
+![Color Theme](src/assets/screenshots/color-theme.png)
