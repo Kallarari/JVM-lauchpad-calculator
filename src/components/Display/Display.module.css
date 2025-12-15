@@ -1,0 +1,20 @@
+.display {
+  background: #111;
+  color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  text-align: right;
+}
+
+.expression {
+  font-size: 14px;
+  color: #aaa;
+  min-height: 20px;
+}
+
+.result {
+  font-size: 28px;
+  font-weight: bold;
+  min-height: 32px;
+}

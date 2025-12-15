@@ -1,0 +1,16 @@
+.button {
+  height: 50px;
+  font-size: 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #22026d;
+}
+
+.button:hover {
+  background: #d0d0d0;
+}
+
+.button:active {
+  background: #bcbcbc;
+}
