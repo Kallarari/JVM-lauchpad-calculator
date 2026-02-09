@@ -21,7 +21,7 @@ function App() {
                 <button className='btn-num' onClick={()=>{setCalculador(calculador+"4")}}>4</button>
                 <button className='btn-num' onClick={()=>{setCalculador(calculador+"5")}}>5</button>
                 <button className='btn-num' onClick={()=>{setCalculador(calculador+"6")}}>6</button>
-                <button className='btn-num' onClick={()=>{setCalculador(calculador+"*")}}>X</button>
+                <button className='btn-num' onClick={()=>{setCalculador(calculador+"*")}}>*</button>
                 <button className='btn-num' onClick={()=>{setCalculador(calculador+"7")}}>7</button>
                 <button className='btn-num' onClick={()=>{setCalculador(calculador+"8")}}>8</button>
                 <button className='btn-num' onClick={()=>{setCalculador(calculador+"9")}}>9</button>
